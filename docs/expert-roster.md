@@ -178,3 +178,106 @@ All agents also get the core skills S01, S02 and S03.
   then S05, S07, S19, S32, S36 and S40 (6 agents each).
 - **Escalation path:** every agent reports to A01; legal (A13–A16) and finance (A09) hold veto-style review on
   lease signing, permits and the budget.
+
+---
+
+## Part 4 — Implementation in Claude Code
+
+The roster is implemented as project subagents in `.claude/agents/` and project skills in `.claude/skills/`.
+See [`CLAUDE.md`](../CLAUDE.md) for how to use the team.
+
+### Agents
+
+| ID | Role | Agent name | File |
+|----|------|-----------|------|
+| A00 | Orchestrator (routes questions, runs experts, combines answers) | `orchestrator` | `.claude/agents/orchestrator.md` |
+| A01 | Engagement Lead (Chief Strategist) | `engagement-lead` | `.claude/agents/engagement-lead.md` |
+| A02 | Market & Customer Research Analyst | `market-research-analyst` | `.claude/agents/market-research-analyst.md` |
+| A03 | Competitive Intelligence Analyst | `competitive-intelligence-analyst` | `.claude/agents/competitive-intelligence-analyst.md` |
+| A04 | Miami Culture & Localization Advisor | `miami-culture-advisor` | `.claude/agents/miami-culture-advisor.md` |
+| A05 | Site Selection & Commercial Real Estate Advisor | `site-selection-advisor` | `.claude/agents/site-selection-advisor.md` |
+| A06 | Specialty Coffee Program Director | `coffee-program-director` | `.claude/agents/coffee-program-director.md` |
+| A07 | Menu & Culinary Developer | `menu-culinary-developer` | `.claude/agents/menu-culinary-developer.md` |
+| A08 | Sustainability & Ethical Sourcing Advisor | `sustainability-sourcing-advisor` | `.claude/agents/sustainability-sourcing-advisor.md` |
+| A09 | CFO / Financial Modeler | `cfo-financial-modeler` | `.claude/agents/cfo-financial-modeler.md` |
+| A10 | Funding & Capital Advisor | `funding-capital-advisor` | `.claude/agents/funding-capital-advisor.md` |
+| A11 | Tax & Accounting Advisor | `tax-accounting-advisor` | `.claude/agents/tax-accounting-advisor.md` |
+| A12 | Insurance & Risk Manager | `insurance-risk-manager` | `.claude/agents/insurance-risk-manager.md` |
+| A13 | Business & Real Estate Attorney | `business-real-estate-attorney` | `.claude/agents/business-real-estate-attorney.md` |
+| A14 | Permits & Licensing Specialist | `permits-licensing-specialist` | `.claude/agents/permits-licensing-specialist.md` |
+| A15 | Employment Law & HR Compliance Advisor | `employment-law-advisor` | `.claude/agents/employment-law-advisor.md` |
+| A16 | Food Safety & Health Compliance Specialist | `food-safety-specialist` | `.claude/agents/food-safety-specialist.md` |
+| A17 | Restaurant Architect & Interior Designer | `restaurant-architect` | `.claude/agents/restaurant-architect.md` |
+| A18 | Construction Project Manager | `construction-project-manager` | `.claude/agents/construction-project-manager.md` |
+| A19 | Coffee Equipment & Facilities Engineer | `equipment-facilities-engineer` | `.claude/agents/equipment-facilities-engineer.md` |
+| A20 | Café Technology & POS Specialist | `cafe-tech-pos-specialist` | `.claude/agents/cafe-tech-pos-specialist.md` |
+| A21 | Café Operations Manager | `cafe-operations-manager` | `.claude/agents/cafe-operations-manager.md` |
+| A22 | Procurement & Supply Chain Specialist | `procurement-supply-chain-specialist` | `.claude/agents/procurement-supply-chain-specialist.md` |
+| A23 | People & Training Lead | `people-training-lead` | `.claude/agents/people-training-lead.md` |
+| A24 | Business Intelligence & KPI Analyst | `bi-kpi-analyst` | `.claude/agents/bi-kpi-analyst.md` |
+| A25 | Brand Strategist & Creative Director | `brand-strategist` | `.claude/agents/brand-strategist.md` |
+| A26 | Social Media & Content Manager | `social-media-manager` | `.claude/agents/social-media-manager.md` |
+| A27 | PR, Community & Partnerships Manager | `pr-partnerships-manager` | `.claude/agents/pr-partnerships-manager.md` |
+| A28 | Digital Growth & Loyalty Manager | `digital-growth-loyalty-manager` | `.claude/agents/digital-growth-loyalty-manager.md` |
+| A29 | Meta Agent (creates and improves agents and skills) | `meta-agent` | `.claude/agents/meta-agent.md` |
+
+The **Orchestrator (A00)** runs the process (choosing experts, briefing, combining); the **Engagement Lead (A01)** gives the
+strategic judgment and makes the final call on go/no-go and strategic questions.
+
+### Skills
+
+| ID | Skill name | File |
+|----|-----------|------|
+| S01 | `cited-research` | `.claude/skills/cited-research/SKILL.md` |
+| S02 | `research-library` | `.claude/skills/research-library/SKILL.md` |
+| S03 | `advisory-memo` | `.claude/skills/advisory-memo/SKILL.md` |
+| S04 | `miami-market-knowledge` | `.claude/skills/miami-market-knowledge/SKILL.md` |
+| S05 | `latin-coffee-culture` | `.claude/skills/latin-coffee-culture/SKILL.md` |
+| S06 | `customer-segmentation` | `.claude/skills/customer-segmentation/SKILL.md` |
+| S07 | `competitor-benchmarking` | `.claude/skills/competitor-benchmarking/SKILL.md` |
+| S08 | `site-traffic-analysis` | `.claude/skills/site-traffic-analysis/SKILL.md` |
+| S09 | `commercial-lease-negotiation` | `.claude/skills/commercial-lease-negotiation/SKILL.md` |
+| S10 | `financial-modeling` | `.claude/skills/financial-modeling/SKILL.md` |
+| S11 | `capex-estimation` | `.claude/skills/capex-estimation/SKILL.md` |
+| S12 | `financing-capital-structure` | `.claude/skills/financing-capital-structure/SKILL.md` |
+| S13 | `florida-tax-compliance` | `.claude/skills/florida-tax-compliance/SKILL.md` |
+| S14 | `bookkeeping-payroll-reporting` | `.claude/skills/bookkeeping-payroll-reporting/SKILL.md` |
+| S15 | `florida-business-contract-law` | `.claude/skills/florida-business-contract-law/SKILL.md` |
+| S16 | `permit-license-navigation` | `.claude/skills/permit-license-navigation/SKILL.md` |
+| S17 | `building-code-hvhz` | `.claude/skills/building-code-hvhz/SKILL.md` |
+| S18 | `florida-employment-law` | `.claude/skills/florida-employment-law/SKILL.md` |
+| S19 | `food-safety-code` | `.claude/skills/food-safety-code/SKILL.md` |
+| S20 | `insurance-business-continuity` | `.claude/skills/insurance-business-continuity/SKILL.md` |
+| S21 | `risk-register` | `.claude/skills/risk-register/SKILL.md` |
+| S22 | `cafe-layout-workflow` | `.claude/skills/cafe-layout-workflow/SKILL.md` |
+| S23 | `construction-management` | `.claude/skills/construction-management/SKILL.md` |
+| S24 | `coffee-equipment` | `.claude/skills/coffee-equipment/SKILL.md` |
+| S25 | `specialty-coffee-sourcing` | `.claude/skills/specialty-coffee-sourcing/SKILL.md` |
+| S26 | `commodity-price-monitoring` | `.claude/skills/commodity-price-monitoring/SKILL.md` |
+| S27 | `menu-engineering` | `.claude/skills/menu-engineering/SKILL.md` |
+| S28 | `procurement-vendor-management` | `.claude/skills/procurement-vendor-management/SKILL.md` |
+| S29 | `inventory-cogs-control` | `.claude/skills/inventory-cogs-control/SKILL.md` |
+| S30 | `labor-planning` | `.claude/skills/labor-planning/SKILL.md` |
+| S31 | `recruiting-training-retention` | `.claude/skills/recruiting-training-retention/SKILL.md` |
+| S32 | `sop-writing` | `.claude/skills/sop-writing/SKILL.md` |
+| S33 | `cafe-tech-stack` | `.claude/skills/cafe-tech-stack/SKILL.md` |
+| S34 | `kpi-dashboards` | `.claude/skills/kpi-dashboards/SKILL.md` |
+| S35 | `brand-strategy` | `.claude/skills/brand-strategy/SKILL.md` |
+| S36 | `bilingual-localization` | `.claude/skills/bilingual-localization/SKILL.md` |
+| S37 | `social-media-content` | `.claude/skills/social-media-content/SKILL.md` |
+| S38 | `pr-partnerships` | `.claude/skills/pr-partnerships/SKILL.md` |
+| S39 | `local-seo-reviews` | `.claude/skills/local-seo-reviews/SKILL.md` |
+| S40 | `seasonal-event-planning` | `.claude/skills/seasonal-event-planning/SKILL.md` |
+| S41 | `sustainability-packaging` | `.claude/skills/sustainability-packaging/SKILL.md` |
+| S42 | `cross-agent-synthesis` | `.claude/skills/cross-agent-synthesis/SKILL.md` |
+
+Team-infrastructure skills (not in the original roster):
+
+| Skill | Used by | Purpose |
+|-------|---------|---------|
+| `expert-team-routing` | orchestrator, meta-agent | Which expert answers which question; standard panels |
+| `agent-skill-authoring` | meta-agent | Claude Code agent/skill format and team conventions; includes `scripts/validate_team.py` |
+| `consult` | user command `/consult` | Runs the orchestrator on a question |
+| `improve-team` | user command `/improve-team` | Runs the meta agent on a team change |
+
+The orchestrator also preloads S21 (`risk-register`), S42 (`cross-agent-synthesis`) and the core skills.

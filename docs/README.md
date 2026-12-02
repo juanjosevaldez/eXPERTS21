@@ -41,7 +41,8 @@ confirm them with brokers, contractors, accountants and the relevant agencies be
 ## Expert agents
 
 The full advisory panel (28 agents, one-line job descriptions, 42 shared skills) is in
-[expert-roster.md](expert-roster.md).
+[expert-roster.md](expert-roster.md). They are implemented as Claude Code subagents and skills in `.claude/`;
+see [CLAUDE.md](../CLAUDE.md) for how to use them (for example `/consult [question]`).
 
 ## Suggested agent roles that map to these files
 
