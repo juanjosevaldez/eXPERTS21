@@ -162,6 +162,8 @@ The meta agent edits `.claude/agents/` and `.claude/skills/`, keeps `docs/expert
 
 ## Outside Claude Code
 
+- **Web app:** `web/` is a browser chat with every expert plus **Ask the whole team**, run through the orchestrator.
+  Deploy it to Netlify with your API key as an environment variable. See `web/README.md`.
 - **Command line, via the Claude Agent SDK:** `sdk/ask-victor.mjs` asks Victor (the real estate advisor) one question.
   You need an Anthropic API key. See `sdk/README.md`.
 - **claude.ai:** upload `exports/victor-real-estate-advisor.zip` under Customize > Skills. See `exports/README.md`.

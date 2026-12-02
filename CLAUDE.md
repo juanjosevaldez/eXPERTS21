@@ -62,6 +62,8 @@ docs/                             research library, expert-roster.md, agent-brai
 knowledge/[agent-name]/           per-agent documents, read before every answer
 exports/                          standalone skill export of Victor (claude.ai upload)
 sdk/                              Agent SDK script: ask Victor from the command line
+web/                              React web app + Netlify Functions to chat with the team (see web/README.md)
+netlify.toml                      Netlify build settings for web/
 .claude/agents/*.md               30 subagents
 .claude/skills/*/SKILL.md         46 skills
 .claude/skills/agent-skill-authoring/scripts/validate_team.py   team validator

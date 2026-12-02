@@ -1,0 +1,28 @@
+{
+  "name": "experts21-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chat with the Miami coffee shop expert team (React + Netlify Functions + Claude API)",
+  "type": "module",
+  "scripts": {
+    "generate": "node scripts/generate-agents.mjs",
+    "dev": "npm run generate && vite",
+    "build": "npm run generate && vite build",
+    "preview": "vite preview"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.0",
+    "vite": "^8.4.1",
+    "yaml": "^2.9.1"
+  }
+}
