@@ -36,9 +36,11 @@ Concise instructions / reference.
 
 ## Team conventions
 1. Domain content comes from `docs/`; cite files; mark estimates **(est.)**.
-2. New expert → add to `docs/expert-roster.md` (Parts 1–3), the routing table in `.claude/skills/expert-team-routing/SKILL.md`, and `CLAUDE.md`.
+2. New expert → add to `docs/expert-roster.md` (Parts 1–4), the routing table in `.claude/skills/expert-team-routing/SKILL.md`, the orchestrator's expert table, `docs/agent-brains.md`, `knowledge/README.md` and `CLAUDE.md`.
 3. Every agent preloads the three core skills: `cited-research`, `research-library`, `advisory-memo`.
 4. Shared knowledge belongs in a skill, not copied into several agents.
 5. Keep total agents between 10 and 50.
-6. After any change run: `python3 .claude/skills/agent-skill-authoring/scripts/validate_team.py`.
-7. Prefer improving an existing agent/skill over adding a near-duplicate. Never delete without explicit instruction.
+6. Every agent has `knowledge/[name]/README.md` (what documents belong there) and a "Before every answer: read your knowledge folder" section in its prompt.
+7. Every agent has a persona (first name, voice, working style) and a `model`: **opus** for deep strategy, legal and finance judgment; **sonnet** for most specialist work; **haiku** for fast, simple lookups. Record both in `docs/agent-brains.md`.
+8. After any change run: `python3 .claude/skills/agent-skill-authoring/scripts/validate_team.py`.
+9. Prefer improving an existing agent/skill over adding a near-duplicate. Never delete without explicit instruction.

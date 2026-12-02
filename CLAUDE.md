@@ -9,6 +9,11 @@ This repo is an advisory team of Claude Code agents. It helps a consultant plan 
 - **46 skills** in `.claude/skills/`: 3 core skills, 39 domain skills, 2 team-infrastructure skills, and 2 user commands.
 - Each expert **preloads** its skills (`skills:` frontmatter), so it starts with the shared facts and methods.
   The full mapping is in `docs/expert-roster.md` (Parts 1–4).
+- Each agent has a **brain** (model) and a **persona** (first name, voice, working style): 10 on opus (strategy, legal,
+  finance judgment and coordination), 17 on sonnet (specialist work), 3 on haiku (fast, simple lookups).
+  See `docs/agent-brains.md`. For example, the orchestrator is Marisol and the CFO is Gabriel.
+- Each agent reads its own **knowledge folder** `knowledge/[agent-name]/` before every answer. Drop project documents
+  (quotes, leases, drafts, data exports) there. They take priority over `docs/` when they conflict. See `knowledge/README.md`.
 
 | Group | Agents |
 |-------|--------|
@@ -53,7 +58,8 @@ with the Skill tool. Use `/consult` rather than `claude --agent orchestrator`.
 
 ```
 CLAUDE.md                         this file
-docs/                             research library + expert-roster.md
+docs/                             research library, expert-roster.md, agent-brains.md, how-to guide
+knowledge/[agent-name]/           per-agent documents, read before every answer
 .claude/agents/*.md               30 subagents
 .claude/skills/*/SKILL.md         46 skills
 .claude/skills/agent-skill-authoring/scripts/validate_team.py   team validator
@@ -62,8 +68,9 @@ docs/                             research library + expert-roster.md
 ## Maintaining the team
 
 - Follow `.claude/skills/agent-skill-authoring/SKILL.md`, which covers the official agent/skill format and house style.
-- When an agent or skill changes, update `docs/expert-roster.md`, the routing table in
-  `.claude/skills/expert-team-routing/SKILL.md`, the expert table in `.claude/agents/orchestrator.md`, and this file.
+- When an agent or skill changes, update `docs/expert-roster.md`, `docs/agent-brains.md`, the routing table in
+  `.claude/skills/expert-team-routing/SKILL.md`, the expert table in `.claude/agents/orchestrator.md`,
+  `knowledge/README.md` (plus a `knowledge/[name]/README.md` for new agents), and this file.
 - Keep the team between 10 and 50 agents. Shared knowledge belongs in a skill, not copied into several agents.
 - Validate after every change:
 

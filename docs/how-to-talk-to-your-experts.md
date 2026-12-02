@@ -162,6 +162,10 @@ The meta agent edits `.claude/agents/` and `.claude/skills/`, keeps `docs/expert
 
 ## Good to know
 
+- **Give an expert your documents:** put them in `knowledge/[agent-name]/`, for example a roaster quote in
+  `knowledge/coffee-program-director/`. The agent reads its folder before every answer.
+- **Experts have names.** Answers are signed, for example "— Gabriel, CFO / Financial Modeler". See `docs/agent-brains.md`.
+
 - **Use `/consult` or @-mentions rather than `claude --agent [name]`.** Experts get their preloaded skills when they run as subagents.
 - **Experts are advisors, not licensed professionals.** Get an attorney, CPA, architect or insurance broker to sign off on binding decisions.
 - **Research is dated December 2026.** Experts verify time-sensitive facts on the web when they can. If web access is unavailable, figures they couldn't check are marked unverified.

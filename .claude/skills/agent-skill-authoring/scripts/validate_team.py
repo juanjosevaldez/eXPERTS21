@@ -104,6 +104,16 @@ for f in sorted(os.listdir(AG)):
         warnings.append(f"agent {name}: has Agent tool but is not a listed coordinator")
     if not body.strip():
         errors.append(f"agent {name}: empty system prompt")
+    model = str(fm.get("model", ""))
+    if model not in {"opus", "sonnet", "haiku", "fable", "inherit"} and not model.startswith("claude-"):
+        errors.append(f"agent {name}: missing or invalid model '{model}'")
+    kreadme = os.path.join(ROOT, "knowledge", name, "README.md")
+    if not os.path.isfile(kreadme):
+        errors.append(f"agent {name}: missing knowledge/{name}/README.md")
+    if f"knowledge/{name}/" not in body:
+        errors.append(f"agent {name}: prompt does not tell it to read knowledge/{name}/")
+    if "## Your persona" not in body:
+        warnings.append(f"agent {name}: no persona section")
     agents[name] = fm
 
 experts = [n for n in agents if n not in COORDINATORS | {"meta-agent"}]
@@ -138,6 +148,15 @@ if os.path.isfile(ROSTER):
     for n in agents:
         if f"`{n}`" not in roster:
             warnings.append(f"docs/expert-roster.md does not mention `{n}`")
+
+BRAINS = os.path.join(ROOT, "docs", "agent-brains.md")
+if os.path.isfile(BRAINS):
+    brains = open(BRAINS, encoding="utf-8").read()
+    for n, fm in agents.items():
+        if f"`{n}`" not in brains:
+            errors.append(f"docs/agent-brains.md does not list `{n}`")
+else:
+    warnings.append("docs/agent-brains.md is missing")
 
 print(f"agents: {len(agents)}  skills: {len(skills)}  errors: {len(errors)}  warnings: {len(warnings)}")
 for e in errors:
