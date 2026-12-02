@@ -24,6 +24,9 @@ This repo is an advisory team of Claude Code agents. It helps a consultant plan 
 
 ## How to use it
 
+Example prompts for single experts and multi-expert panels: `docs/how-to-talk-to-your-experts.md`.
+
+
 - **Ask the whole team:** `/consult [question]`. The orchestrator picks the experts it needs, runs them,
   settles any disagreements and returns one answer. Example: `/consult Should we open in Brickell or Coral Gables?`
 - **Ask in plain language:** for project questions, Claude should delegate to `orchestrator` (its description says "use proactively").
