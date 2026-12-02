@@ -38,6 +38,11 @@ confirm them with brokers, contractors, accountants and the relevant agencies be
 | Avg price of a regular hot coffee, Miami (Aug 2025) | $4.18 | Axios Miami |
 | Sales tax, Miami-Dade | 7% (6% state + 1% county) | FL DOR / Avalara |
 
+## Expert agents
+
+The full advisory panel (28 agents, one-line job descriptions, 42 shared skills) is in
+[expert-roster.md](expert-roster.md).
+
 ## Suggested agent roles that map to these files
 
 - **Market & customer analyst** → 01, 02, 03
