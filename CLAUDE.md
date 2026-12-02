@@ -60,6 +60,8 @@ with the Skill tool. Use `/consult` rather than `claude --agent orchestrator`.
 CLAUDE.md                         this file
 docs/                             research library, expert-roster.md, agent-brains.md, how-to guide
 knowledge/[agent-name]/           per-agent documents, read before every answer
+exports/                          standalone skill export of Victor (claude.ai upload)
+sdk/                              Agent SDK script: ask Victor from the command line
 .claude/agents/*.md               30 subagents
 .claude/skills/*/SKILL.md         46 skills
 .claude/skills/agent-skill-authoring/scripts/validate_team.py   team validator

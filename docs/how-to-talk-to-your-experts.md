@@ -160,6 +160,12 @@ The meta agent edits `.claude/agents/` and `.claude/skills/`, keeps `docs/expert
 
 ---
 
+## Outside Claude Code
+
+- **Command line, via the Claude Agent SDK:** `sdk/ask-victor.mjs` asks Victor (the real estate advisor) one question.
+  You need an Anthropic API key. See `sdk/README.md`.
+- **claude.ai:** upload `exports/victor-real-estate-advisor.zip` under Customize > Skills. See `exports/README.md`.
+
 ## Good to know
 
 - **Give an expert your documents:** put them in `knowledge/[agent-name]/`, for example a roaster quote in
